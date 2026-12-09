@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.env*
+.runtime
+*.zip
+.playwright-cli
+output
+coverage
+tests
+*.tsbuildinfo
+.DS_Store

@@ -1,0 +1,3 @@
+ALTER TABLE "company_participants" DROP CONSTRAINT "company_participant_unique";--> statement-breakpoint
+CREATE UNIQUE INDEX "company_participant_member_unique" ON "company_participants" USING btree ("company_id","member_id") WHERE "company_participants"."member_id" is not null;--> statement-breakpoint
+CREATE UNIQUE INDEX "company_participant_name_unique" ON "company_participants" USING btree ("company_id","name") WHERE "company_participants"."member_id" is null;

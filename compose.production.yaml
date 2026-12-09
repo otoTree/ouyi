@@ -1,0 +1,33 @@
+# Usage: docker compose -f compose.yaml -f compose.production.yaml up -d --build
+services:
+  app:
+    image: ${APP_IMAGE:-ouyi-workspace:local}
+    build:
+      context: .
+      target: runner
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 40s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      APP_HOST: 0.0.0.0
+      APP_PORT: "3510"
+      PG_HOST: postgres
+      PG_PORT: "5432"
+      # Compose manages the internal database. External DBs can be set explicitly.
+      DATABASE_URL: ${CONTAINER_DATABASE_URL:-}
+      S3_ENDPOINT: http://minio:9000
+      TZ: Asia/Shanghai
+      SESSION_SECURE: ${SESSION_SECURE:-true}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      NOTIFICATION_SECRET: ${NOTIFICATION_SECRET:?Set NOTIFICATION_SECRET in .env}
+    ports:
+      - "${APP_BIND_HOST:-127.0.0.1}:${APP_PORT:-3510}:3510"

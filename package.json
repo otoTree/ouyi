@@ -1,0 +1,56 @@
+{
+  "name": "ouyi-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.3.6",
+  "engines": {
+    "node": ">=22.13.0",
+    "bun": ">=1.3.6"
+  },
+  "scripts": {
+    "dev": "bun scripts/dev.ts",
+    "build": "next build",
+    "start": "bun scripts/start.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test tests/unit",
+    "test:integration": "bun tests/integration.ts",
+    "infra:up": "bun scripts/infra.ts up",
+    "infra:down": "bun scripts/infra.ts down",
+    "infra:logs": "bun scripts/infra.ts logs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "bun scripts/migrate.ts",
+    "init": "bun scripts/init.ts",
+    "test:business": "bun tests/business.ts",
+    "worker": "bun scripts/worker.ts",
+    "test:dictionaries": "bun tests/dictionaries.ts",
+    "test:owners": "bun tests/owners.ts",
+    "test:files": "bun tests/file-center.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1154.0",
+    "dotenv": "18.0.8",
+    "drizzle-orm": "0.45.4",
+    "lucide-react": "1.60.0",
+    "next": "16.4.2",
+    "nodemailer": "10.1.7",
+    "postgres": "3.4.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "zod": "4.6.7",
+    "zustand": "5.0.15"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.6",
+    "@types/node": "24.19.2",
+    "@types/nodemailer": "8.0.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "drizzle-kit": "0.31.11",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.4.2",
+    "typescript": "5.9.3"
+  }
+}
